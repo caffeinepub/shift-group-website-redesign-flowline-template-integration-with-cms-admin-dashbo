@@ -1,0 +1,53 @@
+{
+  "kind": "build_request",
+  "title": "Add reusable CSS class for gradient text 'Careers & High-Performing Teams'",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Add a reusable CSS utility class in `frontend/src/index.css` that renders text with a left-to-right gradient using background-clip (suitable for the phrase “Careers & High-Performing Teams”). The class must include the full set of properties needed for cross-browser gradient text (gradient background, `background-clip: text`, `-webkit-background-clip: text`, and transparent text fill).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "can you give me the css code for the gradient text \"careers & high-performing teams\""
+        ]
+      },
+      "acceptanceCriteria": [
+        "`frontend/src/index.css` contains a named utility class for gradient text that includes `background` (linear-gradient), `background-clip: text`, `-webkit-background-clip: text`, and `-webkit-text-fill-color: transparent` (or equivalent) so the gradient reliably renders on Chrome/Safari/Firefox.",
+        "The gradient colors match the site’s existing gradient style (blue → darker → near-black), consistent with the current hero/section gradients."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Use the new gradient text utility class in the Hero headline for the exact second-line phrase “Careers & High-Performing Teams”, replacing any duplicated inline gradient styling where appropriate while keeping the existing first-line styling unchanged.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "gradient text \"careers & high-performing teams\""
+        ]
+      },
+      "acceptanceCriteria": [
+        "In `frontend/src/components/Hero.tsx`, the second line (“Careers & High-Performing Teams”) is styled via the new reusable gradient text class (not a one-off inline style).",
+        "The first line (“The Premier Platform for Building”) continues to render with its current non-gradient styling behavior."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not modify any files under `frontend/src/components/ui`.",
+    "Do not modify any files listed in `frontend.immutablePaths` in SYSTEM_CONTEXT."
+  ],
+  "nonGoals": [
+    "Do not change fonts, layout, routing, or any backend behavior.",
+    "Do not introduce new pages or CMS features."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

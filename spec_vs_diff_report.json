@@ -1,0 +1,64 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-04T19:07:20.010Z",
+  "summary": "REQ-1 and REQ-2 appear implemented: a reusable gradient text utility class was added to `frontend/src/index.css` and applied to the second-line Hero headline text. However, the diff also includes numerous unrelated frontend changes (multiple components, Tailwind config, hooks, admin routing summaries, and a new `project_state.json`) that were not requested and may violate the stated non-goals/constraints about not changing layout/routing/features.",
+  "missing_requirements": [],
+  "hallucinated_features": [
+    {
+      "description": "Added a new `project_state.json` file describing overall project features/state.",
+      "reason": "BuildRequest only asked for a CSS utility class and using it in the Hero headline; no request to add project metadata/state files.",
+      "evidence": [
+        "project_state.json"
+      ]
+    },
+    {
+      "description": "Broad redesign/enhancements to the Hero section beyond swapping in a reusable gradient text class (parallax/background placeholder, new headline utility classes, CTA sizing, padding/animation changes).",
+      "reason": "REQ-2 is narrowly scoped to applying the new reusable gradient text class to the second line while keeping the first-line styling unchanged; these appear to be additional layout/visual behavior changes.",
+      "evidence": [
+        "frontend/src/components/Hero.tsx",
+        "frontend-file-summaries.txt (frontend/src/components/Hero.tsx summary)"
+      ]
+    },
+    {
+      "description": "Modified authentication hook `useInternetIdentity.ts` (behavior/config changes).",
+      "reason": "No authentication changes were requested; this is outside REQ-1/REQ-2 scope and potentially violates the non-goal of not changing backend behavior (and generally unrelated frontend behavior).",
+      "evidence": [
+        "frontend/src/hooks/useInternetIdentity.ts"
+      ]
+    },
+    {
+      "description": "Updated Tailwind configuration (colors/shadows/timing/design tokens).",
+      "reason": "Not requested; REQ-1 specifically asks for a CSS utility class in `frontend/src/index.css`, not Tailwind config changes.",
+      "evidence": [
+        "frontend-file-summaries.txt (frontend/tailwind.config.js summary)"
+      ]
+    },
+    {
+      "description": "Multiple unrelated UI/content changes across site components (Header logo/menu/admin link changes, Stats counter values/subtext, WhoWeServe cards, Solution, Clients carousel styling, etc.).",
+      "reason": "BuildRequest explicitly limited scope (no layout/routing/CMS/new features changes); these component modifications are unrelated to adding/using a gradient text utility class.",
+      "evidence": [
+        "frontend-file-summaries.txt (frontend/src/components/Header.tsx summary)",
+        "frontend-file-summaries.txt (frontend/src/components/Stats.tsx summary)",
+        "frontend-file-summaries.txt (frontend/src/components/WhoWeServe.tsx summary)",
+        "frontend-file-summaries.txt (frontend/src/components/Solution.tsx summary)",
+        "frontend-file-summaries.txt (frontend/src/components/Clients.tsx summary)"
+      ]
+    },
+    {
+      "description": "Introduced/mentioned new admin routes and admin pages in app routing summary.",
+      "reason": "Non-goals include not changing routing and not introducing new pages/CMS features; admin routing additions are outside the requested CSS/Hero change.",
+      "evidence": [
+        "frontend-file-summaries.txt (frontend/src/App.tsx summary)"
+      ]
+    }
+  ],
+  "confidence": 0.78,
+  "changed_files": [
+    "frontend-file-summaries.txt",
+    "frontend/src/components/Hero.tsx",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/index.css",
+    "project_state.json"
+  ]
+}

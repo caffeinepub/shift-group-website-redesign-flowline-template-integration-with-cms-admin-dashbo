@@ -1,0 +1,47 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-add-a-reusable-css-utility-class-in-frontend-src-index-css-that-renders-text-with-a-left-to-right-gradient-using-background-clip-suitable-for-the-phrase-careers-high-performing-teams-the-class-must-include-the-full-set-of-properties-needed-for-cross-browser-gradient-text-gradient-background-background-clip-text-webkit-background-clip-text-and-transparent-text-fill",
+      "featureTitle": "Add a reusable CSS utility class in `frontend/src/index.css` that renders text with a left-to-right gradient using background-clip (suitable for the phrase “Careers & High-Performing Teams”). The class must include the full set of properties needed for cross-browser gradient text (gradient background, `background-clip: text`, `-webkit-background-clip: text`, and transparent text fill).",
+      "files": [
+        "frontend/src/index.css"
+      ],
+      "components": [
+        "http-outcalls@3.0.0",
+        "blob-storage@4.0.0",
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-use-the-new-gradient-text-utility-class-in-the-hero-headline-for-the-exact-second-line-phrase-careers-high-performing-teams-replacing-any-duplicated-inline-gradient-styling-where-appropriate-while-keeping-the-existing-first-line-styling-unchanged",
+      "featureTitle": "Use the new gradient text utility class in the Hero headline for the exact second-line phrase “Careers & High-Performing Teams”, replacing any duplicated inline gradient styling where appropriate while keeping the existing first-line styling unchanged.",
+      "files": [
+        "frontend/src/components/Hero.tsx"
+      ],
+      "components": [
+        "http-outcalls@3.0.0",
+        "blob-storage@4.0.0",
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

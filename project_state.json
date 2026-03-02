@@ -1,0 +1,238 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Shift Group is a full-stack Internet Computer (DFINITY) web application: a public marketing site for athletes/veterans and hiring companies, plus an admin Content Management System (CMS). The frontend is a React + TypeScript SPA using TanStack Router, TanStack React Query, TailwindCSS (OKLCH theme), and shadcn/ui components with scroll-based animations. The backend is a Motoko canister implementing role-based access control (admin/user/guest), user profile storage, and CMS data models (blog posts, case studies, press releases, announcements, testimonials, site copy) with draft/publish workflows and public “published-only” query endpoints. Additional canister mixins provide blob-storage maintenance utilities and HTTP outcall helpers.",
+  "existing_features": [
+    {
+      "id": "IF-1",
+      "title": "Public marketing website with multi-page routing",
+      "synonyms": [
+        "Public site",
+        "Marketing pages",
+        "SPA routes"
+      ],
+      "description": "React SPA with TanStack Router routes for Home, Candidates (Grow Your Career), Companies, Partnerships, About, Hall of Fame, Case Studies, Blog, Press Releases, Announcements, ROI Calculator, Book a Demo, and Admin entry points.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-2",
+      "title": "Responsive navigation header and footer",
+      "synonyms": [
+        "Site navigation",
+        "Header/Footer"
+      ],
+      "description": "Sticky responsive Header with dropdown menus, mobile sheet/accordion navigation, external login link, Book a Demo CTA, and conditional Admin button for authenticated admins; Footer includes contact/address/social links.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-3",
+      "title": "Scroll-triggered animations and parallax effects",
+      "synonyms": [
+        "IntersectionObserver reveals",
+        "Parallax hero"
+      ],
+      "description": "Pages and components apply section reveal animations via IntersectionObserver (`fade-in-section`) plus parallax/scroll transforms for hero and platform showcase visuals.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-4",
+      "title": "Internet Identity authentication context",
+      "synonyms": [
+        "II auth",
+        "DFINITY AuthClient integration"
+      ],
+      "description": "`InternetIdentityProvider` wraps the app, creating an AuthClient, loading persisted identities, supporting login/logout flows, and exposing status flags for UI gating.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-5",
+      "title": "Backend actor creation with identity and secret bootstrap",
+      "synonyms": [
+        "Actor initialization",
+        "Agent config"
+      ],
+      "description": "`useActor` creates an anonymous actor when unauthenticated, or an identity-bound actor when logged in; it calls `_initializeAccessControlWithSecret` using a secret token sourced from URL hash/session and invalidates/refetches dependent React Query queries when actor changes.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-6",
+      "title": "Role-based access control (admin/user/guest)",
+      "synonyms": [
+        "Authorization",
+        "RBAC"
+      ],
+      "description": "Motoko AccessControl assigns the first valid token holder as admin (compared against `CAFFEINE_ADMIN_TOKEN`), subsequent principals as users, supports `isCallerAdmin`, role lookup, and admin-only role assignment.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-7",
+      "title": "User profile storage for authenticated users",
+      "synonyms": [
+        "Profiles",
+        "Caller profile"
+      ],
+      "description": "Backend supports getting/saving caller profile (name/email/profile image) restricted to authenticated users; frontend provides React Query hooks to fetch and update the current user profile.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-8",
+      "title": "Blog CMS (CRUD + publish) with admin UI",
+      "synonyms": [
+        "Blog management",
+        "Posts"
+      ],
+      "description": "Backend stores blog posts with draft/published status and public published-only listing; admin UI provides create/edit/delete and publish, with image URL previews and live preview tabs; React Query hooks cover full lifecycle.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-9",
+      "title": "Case studies CMS (CRUD + publish) and public case studies page",
+      "synonyms": [
+        "Success stories",
+        "Case study management"
+      ],
+      "description": "Backend case studies support draft/publish and public published-only listing. Admin UI provides rich editor with metrics list management and preview; public CaseStudiesPage fetches and renders published case studies from backend and supports smooth scrolling to details.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-10",
+      "title": "Press releases CMS (CRUD + publish)",
+      "synonyms": [
+        "Press management",
+        "Company news CMS"
+      ],
+      "description": "Backend press releases include optional image, date, and published flag; admin UI provides create/edit/delete and publish actions; React Query hooks implement admin and published listings.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-11",
+      "title": "Announcements CMS (CRUD + publish)",
+      "synonyms": [
+        "Updates CMS",
+        "Company announcements management"
+      ],
+      "description": "Backend announcements include optional image, date, and published flag; admin UI supports create/edit/delete and publish; React Query hooks exist for admin and published listings.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-12",
+      "title": "Testimonials CMS (CRUD + publish)",
+      "synonyms": [
+        "Client testimonials management"
+      ],
+      "description": "Backend testimonials include optional image and published flag; admin UI supports create/edit/delete and publish; React Query hooks support admin and published listings.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-13",
+      "title": "Site copy (global content) management",
+      "synonyms": [
+        "Site content CMS",
+        "CopyText"
+      ],
+      "description": "Backend stores arbitrary keyed copy blocks with lastUpdated and authorId; admin UI supports updating hero/CTA copy keys and listing saved copy entries; React Query hooks provide fetch/update with cache invalidation.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-14",
+      "title": "Content template storage (admin-only CRUD)",
+      "synonyms": [
+        "Templates"
+      ],
+      "description": "Backend supports creating, reading, updating, deleting, and listing content templates by section, author, and timestamps; no frontend surfaces shown for this feature.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-15",
+      "title": "Centralized React Query hooks for backend operations",
+      "synonyms": [
+        "Data hooks",
+        "Query/mutation layer"
+      ],
+      "description": "`useQueries.ts` provides typed queries/mutations for profiles, admin checks, and all CMS entities, including cache invalidation for admin and published collections.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-16",
+      "title": "Blob storage maintenance mixin for IC storage primitives",
+      "synonyms": [
+        "Caffeine storage mixin",
+        "Dead blob pruning"
+      ],
+      "description": "Motoko mixin exposes endpoints to refresh authorized gateway principals, check blob liveness, list dead blobs for deletion, confirm/prune deletions (with GC trigger), and refill a cashier canister with cycles (restricted to cashier principal).",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-17",
+      "title": "HTTP outcall helpers for external requests",
+      "synonyms": [
+        "IC HTTP outcalls"
+      ],
+      "description": "Motoko module provides GET/POST helpers using `ic:aaaaa-aa` http_request with a transform that strips response headers and adds User-Agent/idempotency headers; includes fixed cycles allocation for requests.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-reusable-css-utility-class-in-frontend-src-index-css-that-renders-text-with-a-left-to-right-gradient-using-background-clip-suitable-for-the-phrase-careers-high-performing-teams-the-class-must-include-the-full-set-of-properties-needed-for-cross-browser-gradient-text-gradient-background-background-clip-text-webkit-background-clip-text-and-transparent-text-fill",
+      "title": "Add a reusable CSS utility class in `frontend/src/index.css` that renders text with a left-to-right gradient using background-clip (suitable for the phrase “Careers & High-Performing Teams”). The class must include the full set of properties needed for cross-browser gradient text (gradient background, `background-clip: text`, `-webkit-background-clip: text`, and transparent text fill).",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-use-the-new-gradient-text-utility-class-in-the-hero-headline-for-the-exact-second-line-phrase-careers-high-performing-teams-replacing-any-duplicated-inline-gradient-styling-where-appropriate-while-keeping-the-existing-first-line-styling-unchanged",
+      "title": "Use the new gradient text utility class in the Hero headline for the exact second-line phrase “Careers & High-Performing Teams”, replacing any duplicated inline gradient styling where appropriate while keeping the existing first-line styling unchanged.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [],
+  "architectural_notes": [
+    "Frontend uses TanStack Router for route definitions and TanStack React Query for data fetching/mutations with cache invalidation.",
+    "Actor/agent initialization is centralized in a custom `useActor` hook; authenticated users use Internet Identity, anonymous users get an anonymous actor.",
+    "Admin authorization is enforced both in frontend routing (redirects) and in backend methods via AccessControl checks and traps.",
+    "Backend models are stored in in-canister `Map` structures (no stable persistence shown), using per-entity CRUD functions and a `published` flag for public visibility.",
+    "Backend uses a mixin pattern (`include MixinAuthorization`, `include MixinStorage`) to compose cross-cutting concerns into the main actor.",
+    "Sensitive bootstrap secret (admin token) is read from URL hash/session (frontend) and compared to an environment variable in the canister to assign the first admin.",
+    "UI styling follows a centralized Tailwind OKLCH token system with reusable shadcn/ui primitives; many pages share IntersectionObserver-based reveal animations.",
+    "Public content is intended to be sourced from backend “published” queries; admin content uses “all” queries requiring admin role.",
+    "Blob storage maintenance endpoints wrap platform primitives for dead-blob discovery and pruning, plus an authorized-principal refresh mechanism.",
+    "HTTP outcall module provides GET/POST helpers with a transform function that strips headers and adds a User-Agent/idempotency key."
+  ],
+  "known_issues": [
+    "Double React Query providers/clients: `frontend/src/main.tsx` and `frontend/src/App.tsx` both create and provide a QueryClient, likely splitting caches and breaking invalidation/refetch expectations.",
+    "`AdminLayout` and `adminRootRoute` are defined but unused; admin routes are attached to the main root layout, so admin pages may still render the public Header/Footer unintentionally.",
+    "Public Blog/Press Releases/Announcements pages currently render hardcoded arrays instead of using the backend published-query hooks (despite hooks existing).",
+    "AdminDashboard shows Announcements count as `0` and does not query announcements, while other section counts are live.",
+    "`useGetCallerUserProfile` runs whenever an actor exists (including anonymous actor), which can trigger unauthorized backend traps for unauthenticated visitors if used outside admin-only flows.",
+    "`useUpdateSiteCopy` constructs a fake Principal-like object (`{toText()...} as any`) instead of passing a real Principal type, which may fail with candid/agent type expectations.",
+    "Environment variable typos in storage module: `CAFFFEINE_STORAGE_CASHIER_PRINCIPAL` / `CAFFFEINE...` likely intended to be `CAFFEINE...`, causing runtime traps in production if misconfigured.",
+    "`ContactPage.tsx` is empty in this snapshot, despite routing/summary implying a contact page exists; likely missing implementation or file content.",
+    "AccessControl `getUserRole` traps for authenticated-but-unregistered principals; system relies on `_initializeAccessControlWithSecret` being called during actor creation—direct calls without this init may fail.",
+    "ContentTemplate CRUD exists in backend but no frontend/admin UI is shown using it, suggesting an unfinished/unused feature surface."
+  ],
+  "isFixRequest": false,
+  "gameProjectType": "none",
+  "projectName": "Shift Group",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

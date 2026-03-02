@@ -1,0 +1,37 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Reusable gradient text utility for Hero second-line headline",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Add a reusable CSS utility class for cross-browser left-to-right gradient text matching the site’s existing blue→dark→near-black gradient.",
+      "acceptanceCriteria": [
+        "`frontend/src/index.css` contains a named utility class for gradient text that includes `background` (linear-gradient), `background-clip: text`, `-webkit-background-clip: text`, and `-webkit-text-fill-color: transparent` (or equivalent) so the gradient reliably renders on Chrome/Safari/Firefox.",
+        "The gradient colors match the site’s existing gradient style (blue → darker → near-black), consistent with the current hero/section gradients."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Add a reusable gradient-text utility class (e.g., for the Hero second-line phrase) using the same linear-gradient color stops currently used by the hero headline (blue → darker → near-black), and include cross-browser properties: linear-gradient background, `background-clip: text`, `-webkit-background-clip: text`, and transparent text fill (`-webkit-text-fill-color: transparent`), ensuring consistent rendering across Chrome/Safari/Firefox."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Apply the new gradient text utility class to the Hero headline second line “Careers & High-Performing Teams” while keeping the first line styling unchanged.",
+      "acceptanceCriteria": [
+        "In `frontend/src/components/Hero.tsx`, the second line (“Careers & High-Performing Teams”) is styled via the new reusable gradient text class (not a one-off inline style).",
+        "The first line (“The Premier Platform for Building”) continues to render with its current non-gradient styling behavior."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Hero.tsx",
+          "operation": "modify",
+          "description": "Update the Hero headline markup/classes so the second-line span containing the exact text “Careers & High-Performing Teams” uses the new reusable gradient text utility class, and remove/avoid any duplicated gradient styling applied elsewhere for that second line while preserving the first line’s existing non-gradient styling (via its current class) and overall typography/animation behavior."
+        }
+      ]
+    }
+  ]
+}
